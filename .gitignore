@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.idea/
+.pytest_cache/
+.coverage
+artifacts/
+models/
+data/raw/**/*.pdf
+evaluation/**/*.json
