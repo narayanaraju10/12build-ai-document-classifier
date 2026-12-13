@@ -30,11 +30,13 @@ class TraditionalClassifier:
         self.model = model or build_model()
 
     def fit(self, texts: list[str], labels: list[str]):
-        if len(set(labels)) < 2:
-            raise ValueError("Training requires at least two distinct categories.")
         invalid = set(labels) - set(CATEGORIES)
         if invalid:
             raise ValueError(f"Unsupported categories: {sorted(invalid)}")
+        if len(set(labels)) < 2:
+            raise ValueError("Training requires at least two distinct categories.")
+        if len(texts) != len(labels) or not texts:
+            raise ValueError("texts and labels must have the same non-zero length.")
         self.model.fit(texts, labels)
         return self
 
