@@ -8,5 +8,3 @@ venv/
 .coverage
 artifacts/
 models/
-data/raw/**/*.pdf
-evaluation/**/*.json
